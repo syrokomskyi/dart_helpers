@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'color_int.dart';
 
-extension ColorIntByteDataExtension on ByteData {
+extension ColorByteDataExtension on ByteData {
   /// ARGB
   int colorIntAt(
     int x,

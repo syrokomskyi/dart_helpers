@@ -1,6 +1,6 @@
 import 'color_int.dart';
 
-extension ColorIntStringExt on String {
+extension ColorStringExt on String {
   int get toColorInt {
     var hexColor = replaceAll('#', '');
     if (hexColor.length == 6) {
