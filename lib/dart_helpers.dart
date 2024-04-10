@@ -1,5 +1,6 @@
 library;
 
+export 'package:dartx/dartx.dart';
 export 'package:strings/strings.dart';
 export 'package:vector_math/vector_math.dart';
 
