@@ -18,4 +18,12 @@ class Anchor2D {
   final double y;
 
   Vector2 toVector2() => Vector2(x, y);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Anchor2D && x == other.x && y == other.y;
+
+  @override
+  int get hashCode => Object.hash(x, y);
 }

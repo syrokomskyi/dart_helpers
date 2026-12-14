@@ -1,6 +1,6 @@
 name: dart_helpers
 description: Helpers for Dart's development. See also `flutter_helpers`.
-homepage: https://github.com/signmotion/dart_helpers
+homepage: https://github.com/syrokomskyi/dart_helpers
 publish_to: none
 
 # Format:
@@ -15,7 +15,7 @@ environment:
 
 dependencies:
   collection: ">=1.18.0 <3.0.0"
-  dartx: any
+  dartx: ^1.2.0
   equatable: ">=2.0.5 <4.0.0"
   json_annotation: ^4.8.1
   json_dart: ^0.1.2

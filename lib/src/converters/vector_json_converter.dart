@@ -10,7 +10,7 @@ class Vector2JsonNullConverter implements JsonConverter<Vector2?, List<num>?> {
       : null;
 
   @override
-  List<double> toJson(Vector2? o) => o == null ? [] : [o.x, o.y];
+  List<double>? toJson(Vector2? o) => o == null ? null : [o.x, o.y];
 }
 
 class Vector2JsonConverter implements JsonConverter<Vector2, List<num>> {
@@ -35,8 +35,8 @@ class Vector2IntJsonNullConverter
       : null;
 
   @override
-  List<double> toJson(Vector2? o) =>
-      o == null ? [] : [o.x.roundToDouble(), o.y.roundToDouble()];
+  List<double>? toJson(Vector2? o) =>
+      o == null ? null : [o.x.roundToDouble(), o.y.roundToDouble()];
 }
 
 class Vector2IntJsonConverter implements JsonConverter<Vector2, List<num>> {

@@ -1,5 +1,10 @@
 # Change Log
 
+## Unreleased
+
+- Fixed anchor value equality, signed random integer ranges, color hex validation, partial-byte color access, nullable vector JSON output, and modern macOS newline selection.
+- Corrected repository metadata and bounded the `dartx` dependency.
+
 ## 0.2.0
 
 - Extended a get files and directories.

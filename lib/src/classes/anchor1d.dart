@@ -16,4 +16,11 @@ class Anchor1D {
   final double x;
 
   double toDouble() => x;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || other is Anchor1D && x == other.x;
+
+  @override
+  int get hashCode => x.hashCode;
 }

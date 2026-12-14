@@ -58,13 +58,19 @@ extension RandomMapItemExt<K, V> on Map<K, V> {
 }
 
 /// [-(1 << 32) ~/ 2; (1 << 32) ~/ 2)
-int get randomInt => _random.nextInt((1 << 32) ~/ 2) - (1 << 32) ~/ 2;
+int get randomInt => _random.nextInt(1 << 32) - (1 << 31);
 
 /// [0; 1 << 32)
 int get randomPositiveInt => _random.nextInt(1 << 32);
 
 /// [min; max)
-int randomIntRange(int min, int max) => min + _random.nextInt(max - min + 1);
+int randomIntRange(int min, int max) {
+  if (min >= max) {
+    throw ArgumentError('The `min` should be less than `max`.');
+  }
+
+  return min + _random.nextInt(max - min);
+}
 
 /// [min; max)
 double randomDoubleRange(double min, double max) =>

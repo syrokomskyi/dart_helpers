@@ -4,10 +4,4 @@ const newLineN = '\n';
 const newLineRN = '\r\n';
 
 /// A platform depended line separator.
-String get newLine => Platform.isWindows
-    ? '\r\n'
-    : Platform.isMacOS
-        ? '\r'
-        : Platform.isLinux
-            ? '\n'
-            : '\n';
+String get newLine => Platform.isWindows ? '\r\n' : '\n';

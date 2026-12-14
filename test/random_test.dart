@@ -62,4 +62,29 @@ void main() {
       }
     });
   });
+  group('random integer ranges', () {
+    test('randomInt covers positive and negative signed values', () {
+      var sawPositive = false;
+      var sawNegative = false;
+
+      for (var i = 0; i < 200; ++i) {
+        final value = randomInt;
+        expect(value, greaterThanOrEqualTo(-2147483648));
+        expect(value, lessThan(2147483648));
+        sawPositive = sawPositive || value > 0;
+        sawNegative = sawNegative || value < 0;
+      }
+
+      expect(sawPositive, isTrue);
+      expect(sawNegative, isTrue);
+    });
+
+    test('randomIntRange honors an exclusive upper bound', () {
+      for (var i = 0; i < 200; ++i) {
+        expect(randomIntRange(0, 1), 0);
+      }
+      expect(() => randomIntRange(1, 1), throwsA(isA<ArgumentError>()));
+      expect(() => randomIntRange(2, 1), throwsA(isA<ArgumentError>()));
+    });
+  });
 }

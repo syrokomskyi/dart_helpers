@@ -29,14 +29,15 @@ extension ColorIntExt on int {
       0xFFFFFFFF;
 
   int get colorIntRgbaToArgb =>
-      (this & 0x00FFFFFF) << 8 | (this & 0xFF000000) >> 24;
+      ((this >> 8) & 0x00FFFFFF) | ((this & 0xFF) << 24);
 
   int get colorIntArgbToRgba =>
       ((this << 8) & 0xFFFFFF00) | ((this >> 24) & 0x000000FF);
 
   String get colorIntToArgbString => toRadixString(16).padLeft(8, '0');
 
-  String get colorIntToRgbString => toRadixString(16).padLeft(6, '0');
+  String get colorIntToRgbString =>
+      (this & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
 
   /// The alpha channel of this color in an 8 bit value.
   ///
