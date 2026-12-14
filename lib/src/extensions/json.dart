@@ -3,7 +3,7 @@ import 'package:json_dart/json_dart.dart';
 import '../classes/size.dart';
 import 'string.dart';
 
-extension JsonCleanProto3Ext on JsonMap {
+extension JsonBittenOfExt on JsonMap {
   /// Same [bittenOf] but for the each string into the map (json).
   Map<String, dynamic> bittenOf(int begin, int end, [String replacer = '..']) =>
       map((k, v) {
