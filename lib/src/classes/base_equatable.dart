@@ -18,7 +18,8 @@ abstract class BaseEquatable extends Equatable {
     final s = props.join('\t');
     late final String data;
     if (shrinkToString > 0) {
-      data = s.substring(0, min(shrinkToString, s.length)) +
+      data =
+          s.substring(0, min(shrinkToString, s.length)) +
           (s.length > shrinkToString ? '...' : '');
     } else {
       data = s;

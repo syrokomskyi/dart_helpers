@@ -83,14 +83,17 @@ void main() {
     ];
 
     for (final d in data) {
-      final bestScale = PreferredAspect(d.screenSize).bestScale(
-        d.originalSize,
-        d.availableScales,
+      final bestScale = PreferredAspect(
+        d.screenSize,
+      ).bestScale(d.originalSize, d.availableScales);
+      expect(
+        bestScale,
+        d.expectedScale,
+        reason:
+            'for screen size ${d.screenSize.s0},'
+            ' original size ${d.originalSize.s0} and'
+            ' available scales ${d.availableScales}',
       );
-      expect(bestScale, d.expectedScale,
-          reason: 'for screen size ${d.screenSize.s0},'
-              ' original size ${d.originalSize.s0} and'
-              ' available scales ${d.availableScales}');
     }
   });
 
@@ -102,9 +105,7 @@ void main() {
       Vector2(750, 500),
     ];
 
-    final pictureSizesOne = <Vector2>[
-      Vector2(1500, 1000),
-    ];
+    final pictureSizesOne = <Vector2>[Vector2(1500, 1000)];
 
     const pictureSizesEmpty = <Vector2>[];
 
@@ -114,37 +115,74 @@ void main() {
       BestSizeTestData(Vector2(700, 100), pictureSizesMany, Vector2(750, 500)),
       BestSizeTestData(Vector2(750, 100), pictureSizesMany, Vector2(750, 500)),
       BestSizeTestData(
-          Vector2(1000, 100), pictureSizesMany, Vector2(1500, 1000)),
+        Vector2(1000, 100),
+        pictureSizesMany,
+        Vector2(1500, 1000),
+      ),
       BestSizeTestData(
-          Vector2(1400, 100), pictureSizesMany, Vector2(1500, 1000)),
+        Vector2(1400, 100),
+        pictureSizesMany,
+        Vector2(1500, 1000),
+      ),
       BestSizeTestData(
-          Vector2(1500, 100), pictureSizesMany, Vector2(1500, 1000)),
+        Vector2(1500, 100),
+        pictureSizesMany,
+        Vector2(1500, 1000),
+      ),
       BestSizeTestData(
-          Vector2(1600, 100), pictureSizesMany, Vector2(3000, 2000)),
+        Vector2(1600, 100),
+        pictureSizesMany,
+        Vector2(3000, 2000),
+      ),
       BestSizeTestData(
-          Vector2(3100, 100), pictureSizesMany, Vector2(6000, 4000)),
+        Vector2(3100, 100),
+        pictureSizesMany,
+        Vector2(6000, 4000),
+      ),
       BestSizeTestData(
-          Vector2(4500, 100), pictureSizesMany, Vector2(6000, 4000)),
+        Vector2(4500, 100),
+        pictureSizesMany,
+        Vector2(6000, 4000),
+      ),
       BestSizeTestData(
-          Vector2(6000, 100), pictureSizesMany, Vector2(6000, 4000)),
+        Vector2(6000, 100),
+        pictureSizesMany,
+        Vector2(6000, 4000),
+      ),
       BestSizeTestData(
-          Vector2(7000, 100), pictureSizesMany, Vector2(6000, 4000)),
+        Vector2(7000, 100),
+        pictureSizesMany,
+        Vector2(6000, 4000),
+      ),
       // one
       BestSizeTestData(
-          Vector2(1000, 100), pictureSizesOne, Vector2(1500, 1000)),
+        Vector2(1000, 100),
+        pictureSizesOne,
+        Vector2(1500, 1000),
+      ),
       BestSizeTestData(
-          Vector2(1500, 100), pictureSizesOne, Vector2(1500, 1000)),
+        Vector2(1500, 100),
+        pictureSizesOne,
+        Vector2(1500, 1000),
+      ),
       BestSizeTestData(
-          Vector2(1400, 100), pictureSizesOne, Vector2(1500, 1000)),
+        Vector2(1400, 100),
+        pictureSizesOne,
+        Vector2(1500, 1000),
+      ),
       // empty
       BestSizeTestData(Vector2(1000, 100), pictureSizesEmpty, null),
     ];
 
     for (final d in data) {
       final bestSize = PreferredAspect(d.screenSize).bestSize(d.pictureSizes);
-      expect(bestSize, d.expectedPictureSize,
-          reason: 'for screen size ${d.screenSize.s0}'
-              ' and picture sizes ${d.pictureSizes}');
+      expect(
+        bestSize,
+        d.expectedPictureSize,
+        reason:
+            'for screen size ${d.screenSize.s0}'
+            ' and picture sizes ${d.pictureSizes}',
+      );
     }
   });
 
@@ -157,9 +195,7 @@ void main() {
       Vector2(750, 500),
     ];
 
-    final sizesOne = <Vector2>[
-      Vector2(1500, 1000),
-    ];
+    final sizesOne = <Vector2>[Vector2(1500, 1000)];
 
     const sizesEmpty = <Vector2>[];
 
@@ -187,11 +223,16 @@ void main() {
     ];
 
     for (final d in data) {
-      final resolutionDivider =
-          PreferredAspect(d.size).resolutionDividerForSize(d.sizes);
-      expect(resolutionDivider, d.expectedResolutionDivider,
-          reason: 'for size ${d.size.s0}'
-              ' and sizes ${d.sizes}');
+      final resolutionDivider = PreferredAspect(
+        d.size,
+      ).resolutionDividerForSize(d.sizes);
+      expect(
+        resolutionDivider,
+        d.expectedResolutionDivider,
+        reason:
+            'for size ${d.size.s0}'
+            ' and sizes ${d.sizes}',
+      );
     }
   });
 
@@ -233,16 +274,22 @@ void main() {
     // one direction
     data.forEach((pictureSize, expectedAspectSize) {
       final size = PreferredAspect(pictureSize).preferredAspectSize();
-      expect(size, expectedAspectSize,
-          reason: 'for picture size ${pictureSize.s0}');
+      expect(
+        size,
+        expectedAspectSize,
+        reason: 'for picture size ${pictureSize.s0}',
+      );
     });
 
     // reverse direction
     data.forEach((pictureSize, expectedAspectSize) {
       final ps = pictureSize.swapped;
       final size = PreferredAspect(ps).preferredAspectSize();
-      expect(size, expectedAspectSize.swapped,
-          reason: 'for picture size ${ps.s0}');
+      expect(
+        size,
+        expectedAspectSize.swapped,
+        reason: 'for picture size ${ps.s0}',
+      );
     });
   });
 }

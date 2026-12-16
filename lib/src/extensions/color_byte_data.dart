@@ -4,12 +4,7 @@ import 'color_int.dart';
 
 extension ColorByteDataExtension on ByteData {
   /// ARGB
-  int colorIntAt(
-    int x,
-    int y,
-    int width, [
-    int bytesPerColor = 4,
-  ]) =>
+  int colorIntAt(int x, int y, int width, [int bytesPerColor = 4]) =>
       colorIntAtI(x + y * width, bytesPerColor);
 
   /// ARGB
@@ -23,8 +18,7 @@ extension ColorByteDataExtension on ByteData {
     int width,
     int argb, [
     int bytesPerColor = 4,
-  ]) =>
-      setColorIntI(x + y * width, argb, bytesPerColor);
+  ]) => setColorIntI(x + y * width, argb, bytesPerColor);
 
   // ARGB
   void setColorIntI(int i, int argb, [int bytesPerColor = 4]) {
@@ -52,10 +46,11 @@ extension ColorByteDataExtension on ByteData {
     final v = switch (bytesPerColor) {
       1 => (getUint8(offset) << 24) | 0xFF,
       2 => (getUint8(offset) << 24) | (getUint8(offset + 1) << 16) | 0xFF,
-      3 => (getUint8(offset) << 24) |
-          (getUint8(offset + 1) << 16) |
-          (getUint8(offset + 2) << 8) |
-          0xFF,
+      3 =>
+        (getUint8(offset) << 24) |
+            (getUint8(offset + 1) << 16) |
+            (getUint8(offset + 2) << 8) |
+            0xFF,
       4 => getUint32(offset),
       // ! A 64-bits unsupported for Javascript.
       // 5 => getUint64(offset) & 0x000000FFFFFFFFFF,

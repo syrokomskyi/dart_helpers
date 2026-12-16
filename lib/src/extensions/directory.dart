@@ -7,54 +7,53 @@ extension DirectoryExt on io.Directory {
     bool recursive = false,
     String? extension,
     String? nameContains,
-  }) =>
-      allFileSystemEntitiesSync<io.File>(
-        recursive: recursive,
-        extension: extension,
-        nameContains: nameContains,
-      );
+  }) => allFileSystemEntitiesSync<io.File>(
+    recursive: recursive,
+    extension: extension,
+    nameContains: nameContains,
+  );
 
   io.File? firstFileSync({
     bool recursive = false,
     String? extension,
     String? nameContains,
-  }) =>
-      allFilesSync(
-        recursive: recursive,
-        extension: extension,
-        nameContains: nameContains,
-      ).firstOrNull;
+  }) => allFilesSync(
+    recursive: recursive,
+    extension: extension,
+    nameContains: nameContains,
+  ).firstOrNull;
 
   List<io.Directory> allDirectoriesSync({
     bool recursive = false,
     String? nameContains,
-  }) =>
-      allFileSystemEntitiesSync<io.Directory>(
-        recursive: recursive,
-        nameContains: nameContains,
-      );
+  }) => allFileSystemEntitiesSync<io.Directory>(
+    recursive: recursive,
+    nameContains: nameContains,
+  );
 
   io.Directory? firstDirectorySync({
     bool recursive = false,
     String? nameContains,
-  }) =>
-      allDirectoriesSync(
-        recursive: recursive,
-        nameContains: nameContains,
-      ).firstOrNull;
+  }) => allDirectoriesSync(
+    recursive: recursive,
+    nameContains: nameContains,
+  ).firstOrNull;
 
   List<E> allFileSystemEntitiesSync<E extends io.FileSystemEntity>({
     bool recursive = false,
     String? extension,
     String? nameContains,
-  }) =>
-      listSync(recursive: recursive)
-          .whereType<E>()
-          .where((entity) => extension == null
-              ? true
-              : p.extension(entity.path) == '.$extension')
-          .where((entity) => nameContains == null
-              ? true
-              : p.basename(entity.path).contains(nameContains))
-          .toList();
+  }) => listSync(recursive: recursive)
+      .whereType<E>()
+      .where(
+        (entity) => extension == null
+            ? true
+            : p.extension(entity.path) == '.$extension',
+      )
+      .where(
+        (entity) => nameContains == null
+            ? true
+            : p.basename(entity.path).contains(nameContains),
+      )
+      .toList();
 }

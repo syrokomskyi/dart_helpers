@@ -78,9 +78,9 @@ extension Anchor2DExt on Anchor2D {
 
 extension Anchor2DBuildStringExt on String {
   Anchor2D get buildAnchor2D => Anchor2D(
-        Anchor2DExt.anchor2DList[this]!.x,
-        Anchor2DExt.anchor2DList[this]!.y,
-      );
+    Anchor2DExt.anchor2DList[this]!.x,
+    Anchor2DExt.anchor2DList[this]!.y,
+  );
 
   bool get isAnchor2D => Anchor2DExt.anchor2DList.keys.contains(this);
 }

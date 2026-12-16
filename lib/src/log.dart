@@ -22,9 +22,9 @@ enum LogType {
   error('e', '⭕', 2 * deltaLevel);
 
   const LogType(this.letter, this.symbol, this.level)
-      : assert(letter.length != 0),
-        assert(symbol.length != 0),
-        assert(level >= -1 && level < 3 * deltaLevel);
+    : assert(letter.length != 0),
+      assert(symbol.length != 0),
+      assert(level >= -1 && level < 3 * deltaLevel);
 
   static const deltaLevel = 1000;
 
@@ -67,17 +67,16 @@ void logi(
   Zone? zone,
   Object? error,
   StackTrace? stackTrace,
-}) =>
-    _logi(
-      o,
-      time: time,
-      sequenceNumber: sequenceNumber,
-      deltaLevel: deltaLevel,
-      name: name,
-      zone: zone,
-      error: error,
-      stackTrace: stackTrace,
-    );
+}) => _logi(
+  o,
+  time: time,
+  sequenceNumber: sequenceNumber,
+  deltaLevel: deltaLevel,
+  name: name,
+  zone: zone,
+  error: error,
+  stackTrace: stackTrace,
+);
 
 void _logi(
   Object? o, {
@@ -218,15 +217,14 @@ extension Log on Object {
     Zone? zone,
     Object? error,
     StackTrace? stackTrace,
-  }) =>
-      _logi(
-        toString(),
-        time: time,
-        sequenceNumber: sequenceNumber,
-        deltaLevel: deltaLevel,
-        name: name,
-        zone: zone,
-        error: error,
-        stackTrace: stackTrace,
-      );
+  }) => _logi(
+    toString(),
+    time: time,
+    sequenceNumber: sequenceNumber,
+    deltaLevel: deltaLevel,
+    name: name,
+    zone: zone,
+    error: error,
+    stackTrace: stackTrace,
+  );
 }

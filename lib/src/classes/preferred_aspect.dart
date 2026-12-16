@@ -14,14 +14,14 @@ class PreferredAspect {
   /// Always use pairs as landscape AND portrait orientations.
   /// Most preferred go first.
   List<Vector2> get aspectSizeList => <Vector2>[
-        Vector2(16, 9),
-        Vector2(9, 16),
-        Vector2(16, 7),
-        Vector2(7, 16),
-        Vector2(4, 3),
-        Vector2(3, 4),
-        Vector2(1, 1),
-      ];
+    Vector2(16, 9),
+    Vector2(9, 16),
+    Vector2(16, 7),
+    Vector2(7, 16),
+    Vector2(4, 3),
+    Vector2(3, 4),
+    Vector2(1, 1),
+  ];
 
   Vector2 preferredAspectSize() => preferredAspectSizes().values.first;
 
@@ -62,8 +62,10 @@ class PreferredAspect {
     var prevScale = availableScales.first;
     for (final scale in availableScales) {
       assert(scale > 0 && scale <= 100);
-      assert(scale <= prevScale,
-          'The available scales should be sorted in descending order.');
+      assert(
+        scale <= prevScale,
+        'The available scales should be sorted in descending order.',
+      );
       final originalSize = original * scale.toDouble() / 100;
       if (originalSize.x < size.x || originalSize.y < size.y) {
         return prevScale;
@@ -145,11 +147,12 @@ extension PreferredAspectSizeOnStringExtension on String {
 
     final l = s.split(PreferredAspect.aspectSizeDelimiter);
     assert(
-        l.length == 2,
-        'String should be contains the numeric values separated the'
-        ' PreferredAspect.aspectSizeDelimiter = '
-        ' `${PreferredAspect.aspectSizeDelimiter}`.'
-        ' Has: `$l`');
+      l.length == 2,
+      'String should be contains the numeric values separated the'
+      ' PreferredAspect.aspectSizeDelimiter = '
+      ' `${PreferredAspect.aspectSizeDelimiter}`.'
+      ' Has: `$l`',
+    );
 
     if (l.length != 2) {
       return Vector2.zero();

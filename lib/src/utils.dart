@@ -7,13 +7,7 @@ import 'package:vector_math/vector_math.dart';
 
 /// Returns a `value` which normalized to range [a, b].
 /// \see scaleToRangeVector2()
-double scaleToRange(
-  num value,
-  num minValue,
-  num maxValue,
-  num a,
-  num b,
-) {
+double scaleToRange(num value, num minValue, num maxValue, num a, num b) {
   final v = value.clamp(minValue, maxValue);
   return (b - a) * (v - minValue) / (maxValue - minValue) + a;
 }
@@ -26,8 +20,10 @@ Vector2 scaleToRangeVector2(
   Vector2 a,
   Vector2 b,
 ) {
-  return Vector2(scaleToRange(value.x, minValue.x, maxValue.x, a.x, b.x),
-      scaleToRange(value.y, minValue.y, maxValue.y, a.y, b.y));
+  return Vector2(
+    scaleToRange(value.x, minValue.x, maxValue.x, a.x, b.x),
+    scaleToRange(value.y, minValue.y, maxValue.y, a.y, b.y),
+  );
 }
 
 Vector2 fitSize(Vector2 ourSize, Vector2 wantSize) {
@@ -121,8 +117,7 @@ String get operatingSystem {
 
 Future<void> pause([
   Duration duration = const Duration(milliseconds: 2000),
-]) async =>
-    Future.delayed(duration);
+]) async => Future.delayed(duration);
 
 Future<void> pauseInSecond() async => pauseInSeconds(1);
 
@@ -134,7 +129,5 @@ Future<void> pauseInMillisecond() async => pauseInMilliseconds(1);
 Future<void> pauseInMilliseconds([int milliseconds = 2]) async =>
     pause(Duration(milliseconds: milliseconds));
 
-void sleep([
-  Duration duration = const Duration(milliseconds: 2000),
-]) =>
+void sleep([Duration duration = const Duration(milliseconds: 2000)]) =>
     io.sleep(duration);

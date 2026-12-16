@@ -1,8 +1,6 @@
 /// !) Prefer use a `Vector2` and `vector_extension.dart` instead this `Size`.
 class Size {
-  const Size(this.width, this.height)
-      : assert(width >= 0),
-        assert(height >= 0);
+  const Size(this.width, this.height) : assert(width >= 0), assert(height >= 0);
 
   final num width;
   final num height;
