@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.10.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `collection` `>=1.19.1 <3.0.0`, `equatable` `^3.0.0`, `json_annotation` `^4.12.0`, `path` `>=1.9.1 <3.0.0`, `vector_math` `^2.4.4`.
+- Updated fleet-internal dependency constraints to the new published line: `json_dart` `^1.1.0`.
+- Updated development dependency constraints: `test` `^1.34.0`.
+
 ## 1.0.0
 
 ### Changed
